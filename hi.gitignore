@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+reports/
+exports/
+backups/
+database/
+assets/photos/

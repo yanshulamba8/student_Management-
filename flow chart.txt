@@ -1,0 +1,69 @@
+======================================================================
+                      START: APPLICATION LAUNCH
+======================================================================
+                                  |
+                           [ main.py ] 
+                          (Entry Point)
+                                  |
+                                  v
++--------------------------------------------------------------------+
+|                         BACKEND INITIALIZATION                     |
+|                                                                    |
+|  [ database.py ] ---> Connects to MySQL via PyMySQL/SQLAlchemy     |
+|  [ dao.py ] --------> Checks for/Creates Default Admin User        |
++--------------------------------------------------------------------+
+                                  |
+                                  v
++--------------------------------------------------------------------+
+|                         USER AUTHENTICATION                        |
+|                                                                    |
+|  [ gui/login.py ] --> Takes Username & Password                    |
+|          |                                                         |
+|          +----------> Validates via dao.login()                    |
++--------------------------------------------------------------------+
+                                  |
+                            (If Success)
+                                  v
++--------------------------------------------------------------------+
+|                           THE MAIN HUB                             |
+|                                                                    |
+| [ gui/dashboard.py ] -> Displays Stats, Recent Students/Fees       |
+|          |                                                         |
+|          +--> SIDEBAR ROUTING (User clicks a module)               |
++--------------------------------------------------------------------+
+               |                                       |
+       (Clicks Students)                          (Clicks Fees)
+               |                                       |
+               v                                       v
++-----------------------------+         +-----------------------------+
+|    STUDENT MANAGEMENT       |         |       FEE MANAGEMENT        |
+|     [ gui/students.py ]     |         |       [ gui/fees.py ]       |
+|                             |         |                             |
+| - View Master/Hierarchy     |         | - Search Student Ledger     |
+| - Upload Image              |         | - View Specific Fee History |
+| - Add/Update/Delete Student |         | - Collect/Update/Void Fee   |
++-----------------------------+         +-----------------------------+
+               |                                       |
+               +-------------------+-------------------+
+                                   |
+                                   v
+======================================================================
+                 THE CONTROLLER (BUSINESS LOGIC)
+======================================================================
+                                   |
+          [ dao.py ] (Data Access Object receives GUI requests)
+                                   |
+               +-------------------+-------------------+
+               |                   |                   |
+               v                   v                   v
+        [ Student Model ]     [ Fee Model ]      [ User Model ] 
+          (models/student.py) (models/fee.py)    (models/user.py)
+               |                   |                   |
+               +-------------------+-------------------+
+                                   |
+                                   v
+======================================================================
+                        DATABASE LAYER (MYSQL)
+======================================================================
+                                   |
+                  [ MySQL Database ('school') ]
