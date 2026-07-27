@@ -975,3 +975,58 @@ if __name__ == "__main__":
             fee.student.first_name,
             fee.paid_amount
         )
+
+# =====================================================
+    # ATTENDANCE METHODS
+    # =====================================================
+
+    def mark_attendance(self, student_id, record_date, status, remarks=""):
+        """Marks or updates attendance for a specific student on a specific date."""
+        from models.attendance import Attendance
+        
+        existing_record = self.session.query(Attendance).filter(
+            Attendance.student_id == student_id,
+            Attendance.record_date == record_date,
+            Attendance.active == True
+        ).first()
+
+        if existing_record:
+            existing_record.status = status
+            existing_record.remarks = remarks
+        else:
+            new_record = Attendance(
+                student_id=student_id,
+                record_date=record_date,
+                status=status,
+                remarks=remarks
+            )
+            self.session.add(new_record)
+            
+        return self.commit()
+
+    def get_class_roster_with_attendance(self, class_name, section, target_date):
+        """Fetches all students in a class/section with their attendance status for a specific date."""
+        from models.student import Student
+        from models.attendance import Attendance
+        
+        students = self.session.query(Student).filter(
+            Student.class_name == class_name,
+            Student.section == section,
+            Student.active == True
+        ).order_by(Student.roll_no).all()
+
+        roster = []
+        for student in students:
+            record = self.session.query(Attendance).filter(
+                Attendance.student_id == student.id,
+                Attendance.record_date == target_date,
+                Attendance.active == True
+            ).first()
+            
+            roster.append({
+                "student": student,
+                "status": record.status if record else "Present", # Default to Present
+                "remarks": record.remarks if record else ""
+            })
+            
+        return roster

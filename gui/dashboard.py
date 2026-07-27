@@ -112,6 +112,18 @@ class Dashboard:
         )
         self.fee_btn.pack(fill="x", padx=15, pady=10)
 
+        self.attendance_btn = ctk.CTkButton(
+            self.sidebar,
+            text="ATTENDANCE PROTOCOL",
+            font=BUTTON_FONT,
+            fg_color=PRIMARY,
+            text_color=BLACK,
+            hover_color=SUCCESS,
+            height=45,
+            command=self.open_attendance
+        )
+        self.attendance_btn.pack(fill="x", padx=15, pady=10)
+
         self.logout_btn = ctk.CTkButton(
             self.sidebar,
             text="DISCONNECT",
@@ -299,6 +311,10 @@ class Dashboard:
     def open_fees(self):
         FeeWindow(self.root)
         self.load_dashboard()
+        
+    def open_attendance(self):
+        from gui.attendance import AttendanceWindow
+        AttendanceWindow(self.root)
 
     def logout(self):
         answer = messagebox.askyesno(
